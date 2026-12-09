@@ -1,0 +1,197 @@
+= Guía Técnica de Diseño de Personajes en Blender
+David Herranz Herrero <dherher1@teleco.upv.es>
+:toc: left
+:toc-title: Tabla de contenidos
+:toclevels: 3
+:sectnums:
+:sectnumlevels: 3
+:imagesdir: ./img
+:icons: font
+:experimental:
+:source-highlighter: highlight.js
+
+== Introducción
+
+En este documento aprenderás a diseñar un personaje básico en Blender desde cero, con múltiples finalidades: animar un personaje para un corto, esculpir personajes con diferentes poses, impresión 3D, etc.
+
+=== Software y Recursos
+
+Para la iniciación, empezaremos usando un software gratuito, potente y con una curva de aprendizaje muy agradecida una vez dominas sus atajos: https://www.blender.org/download/[Blender].
+
+image::logo_blender.png[Logo de Blender, width=180, align="center"]
+
+[NOTE]
+--
+Si nunca lo hemos tenido instalado, descargaremos la última versión disponible a fecha de noviembre de 2026 -> https://developer.blender.org/docs/release_notes/5.3/[Blender 5.3.0].
+
+Si en cambio ya lo tienes instalado, no hace falta descargar ninguna versión nueva (las versiones **LTS** —*Long Term Support*— son ideales en clase para evitar incompatibilidades entre ordenadores y conservar proyectos sin fallos).
+--
+
+TIP: Es ALTAMENTE recomendado trabajar con Ratón. Si no, se nos hará muy difícil trabajar con Blender; es posible, pero mucho menos eficiente.
+
+=== Videos recomendados
+
+[%hardbreaks]
+https://www.youtube.com/watch?v=5bu2u6LwqrY[- Camera Tracking]
+https://www.youtube.com/watch?v=K7Hr4Tn6sj8[- Camera Tracking Detallado]
+
+== Modelado en Blender
+
+=== ¿Cómo se empieza?
+
+Es más fácil de lo que parece. Antes de empezar a dar forma al personaje, es fundamental dominar cómo moverse por el espacio 3D, cómo alternar entre editar piezas o sus vértices y cuáles son los atajos básicos que usarás el 90 % del tiempo.
+
+==== Navegación por el visor 3D
+
+Blender trabaja en un entorno basado en vectores y coordenadas. Antes de tocar ningún objeto, practica el movimiento de cámara usando la rueda del ratón y el teclado numérico:
+
+* **Mirar alrededor:** Mantener pulsada la rueda del ratón y arrastrar.
+* **Desplazarse:** kbd:[Shift] + mantener pulsada la rueda del ratón.
+* **Zoom:** Girar la rueda del ratón.
+* **Vistas:** Teclas del teclado numérico kbd:[1] (Frontal), kbd:[3] (Lateral derecha), kbd:[7] (Superior) y kbd:[9] (vista inversa).
+
+TIP: Si trabajas en un portátil sin teclado numérico, ve a **Edit > Preferences > Input** y activa la casilla **Emulate Numpad** para usar los números superiores del teclado. Ten en cuenta que activarlo nos quita el atajo rápido entre vértices, aristas y planos en *Edit Mode*.
+
+==== Modos de trabajo: Object Mode vs. Edit Mode
+
+image::entrar.png[Nada más entrar..., width=1200, align="center"]
+
+En Blender trabajarás constantemente alternando entre dos modos principales pulsando la tecla kbd:[Tab] (icono de dos flechitas contrarias en la parte izquierda de tu teclado):
+
+* **Modo Objeto (*Object Mode*):** Tratas cada pieza como un bloque cerrado. Sirve para añadir objetos nuevos, moverlos por la escena, rotarlos o escalarlos de forma global sin deformar su estructura interna. Si eres nuevo es recomendable empezar por ahí.
+* **Modo Edición (*Edit Mode*):** Entras "dentro" de la malla del objeto seleccionado para modificar su geometría punto por punto. Dentro de este modo puedes elegir qué elementos seleccionar usando los números superiores del teclado:
+  ** kbd:[1] **Vértices:** Puntos individuales que forman las esquinas.
+  ** kbd:[2] **Aristas:** Líneas que conectan dos vértices.
+  ** kbd:[3] **Caras:** Superficies cerradas formadas por tres o más aristas.
+
+==== Atajos fundamentales de creación y transformación
+
+* **Añadir objetos nuevos:** kbd:[Shift+A] (en *Object Mode* añade un objeto nuevo a la escena; en *Edit Mode* añade geometría dentro del objeto actual).
+* **Duplicar de forma limpia:** kbd:[Shift+D].
+* **Cortes en bucle (*Loop Cut*):** kbd:[Ctrl+R] para añadir subdivisiones alrededor de un objeto.
+* **Mover (*Grab*):** Pulsa kbd:[G] y mueve el ratón.
+* **Rotar:** Pulsa kbd:[R] y mueve el ratón.
+* **Escalar (*Scale*):** Pulsa kbd:[S] y mueve el ratón.
+* **Extruir (solo en modo edición):** Selecciona cara, arista o punto y pulsa kbd:[E] para sacar nueva geometría hacia fuera (ideal para sacar brazos, piernas o dedos).
+* **Rellenar caras (*Fill*):** Selecciona 4 vértices o aristas manteniendo kbd:[Shift] + Clic izquierdo con el ratón y pulsa la tecla kbd:[F] para formar un plano nuevo.
+* **Insertar cara (*Inset* — solo en modo edición):** Selecciona una cara y pulsa kbd:[I] para crear una cara más pequeña dentro de ella (muy útil para hacer ojos, bocas o articulaciones).
+* **Fusionar vértices (*Merge*):** Selecciona todo con kbd:[A], pulsa kbd:[M] y elige **By Distance** (para limpiar vértices duplicados superpuestos) o **At Centre** (para unir dos puntos en uno).
+
+==== Trabajo con ejes y alineación exacta
+
+Arriba a la derecha del visor encontramos el triedro de coordenadas **XYZ** (rojo, verde y azul) que nos sirve de guía espacial:
+
+* **Aislar transformaciones por ejes:** Justo después de pulsar kbd:[G], kbd:[R], kbd:[S] o kbd:[E], pulsa kbd:[X], kbd:[Y] o kbd:[Z] para bloquear el movimiento exclusivamente a ese eje. Por ejemplo, mover un vértice solo en altura sería kbd:[G] + kbd:[Z].
+* **Aplanar vértices o caras:** Para dejar totalmente plana una superficie irregular en un eje concreto, sigue la secuencia `[COMANDO] + X/Y/Z + 0`:
+  . Selecciona en *Edit Mode* todos los vértices que quieras alinear manteniendo pulsado kbd:[Shift].
+  . Pulsa kbd:[S] + kbd:[Z] + kbd:[0] (escalar en el eje Z a cero).
+  . Pulsa kbd:[Enter] para confirmar.
+
+==== Selección rápida y modos de visión
+
+* **Seleccionar todo / Nada:** kbd:[A] para seleccionar todo; kbd:[Alt+A] (o doble clic fuera) para deseleccionar.
+* **Seleccionar bucle completo:** kbd:[Alt] + Clic izquierdo sobre una arista en *Edit Mode* para rodear por completo un brazo, cintura o cuello.
+* **Cambiar modo de sombreado:** Mantén pulsada la tecla kbd:[Z] para elegir entre vista **Solid** o **Wireframe**. También puedes pulsar kbd:[Alt+Z] para activar los **Rayos X** y ver a través del modelo cuando se calque una referencia.
+
+=== Empezar a hacer el personaje
+
+==== 1. Preparativos: Configurar el cubo base
+
+Primero, abre Blender y selecciona un nuevo proyecto de tipo *General*. Elimina el cubo inicial por defecto con kbd:[X] o kbd:[Supr] (regla no escrita de la comunidad para empezar limpio). A continuación, prepara la malla base siguiendo estos pasos:
+
+1. Añade un cubo nuevo con kbd:[Shift+A] (*Mesh > Cube*) y entra en la pestaña de **Modificadores** (icono de la llave inglesa en el panel derecho).
+2. Añade el modificador **Subdivision Surface** (en *Generate > Subdivision Surface*) dejando su configuración de fábrica (*Levels Viewport: 1*, *Render: 2*) para redondear el cubo.
+3. Vuelve a **Modo Objeto** (*Object Mode*), despliega la flecha superior del modificador *Subdivision Surface* y pulsa **Apply** (kbd:[Ctrl+A] sobre el modificador) para convertir esa suavidad en geometría real editable.
+4. Entra en **Modo Edición** (*Edit Mode*), activa los Rayos X (kbd:[Alt+Z]), selecciona exactamente la mitad izquierda de los vértices y bórralos.
+5. Añade el modificador **Mirror** (en *Generate > Mirror*) en el eje **X** y activa la casilla **Clipping** para que los vértices centrales queden soldados y no se separen al modelar.
+
+image::modificadores.png[Configuración de modificadores Subdivision Surface y Mirror, width=1200, align="center"]
+
+IMPORTANT: No pulses **Apply** en el modificador *Mirror* hasta que hayas terminado de modelar todo el cuerpo simétrico del personaje. Mientras siga activo, todo lo que hagas en un lado se replicará automáticamente en el otro.
+
+==== 2. Cuerpo, piernas y brazos
+
+Con el cubo simétrico preparado y en *Edit Mode*, ve dando forma al tronco y las extremidades combinando las herramientas aprendidas:
+
+* Usa **Cortes en bucle** (kbd:[Ctrl+R]) para añadir divisiones horizontales en el torso, cintura y pecho.
+* Usa **Extruir** (kbd:[E]) sobre las caras laterales superiores para sacar los brazos en pose T, y sobre las caras inferiores para sacar las piernas.
+* Combina **Escalar** (kbd:[S]), **Mover** (kbd:[G]) e **Inset** (kbd:[I]) para ajustar proporciones, recordando aplanar las articulaciones o plantas de los pies con kbd:[S] + kbd:[Z] + kbd:[0].
+
+==== 3. Cabeza
+
+La cabeza requiere mayor precisión topológica que el cuerpo. Para construirla de forma limpia:
+
+1. Coloca de fondo las imágenes de referencia de tu *model sheet* (vista frontal y vista de perfil).
+2. Activa la herramienta de imán superior (**Snap**) seleccionando como objetivo **Vertex** (*Snap Target: Vertex*).
+3. Parte de una malla o plano base y ve extruyendo vértices (kbd:[1] en *Edit Mode* + kbd:[E]) siguiendo el contorno del perfil y el frontal.
+4. Cuando cierres cuadriláteros de 4 vértices, selecciónalos con kbd:[Shift] + Clic izquierdo y pulsa kbd:[F] para rellenar la cara.
+5. Al terminar, selecciona toda la malla con kbd:[A], pulsa kbd:[M] y aplica **By Distance** para fusionar posibles vértices dobles.
+
+==== Recursos adicionales y vestimenta
+
+https://www.youtube.com/watch?v=123-_4wwGTQ[Alternativa para poner ropa]
+
+== Diseño de Personaje
+
+Antes de abrir Blender para modelar un personaje complejo, es fundamental definir quién es y cómo se ve en 2D mediante una hoja de modelo (*Model Sheet*).
+
+=== ¿Por dónde empezar?
+
+Para empezar, debemos comprender el universo del personaje y definir sus rasgos principales:
+
+* **Género** y complexión física.
+* **Estilo de diseño** (cartoon, realista, low-poly, humor, etc.).
+* **Época donde vive** (prehistórica, futurista, contemporánea...).
+* **Carácter** (ficticio, fantástico o cotidiano).
+
+Una vez definida la idea, existen dos vías principales para crear su *Model Sheet* de referencia (vistas frontal, perfil y trasera en pose T): **dibujo con tableta gráfica** o **generación asistida por IA**.
+
+=== ¿Cómo hacerlo? Comparativa de métodos
+
+[cols="1,2,2", options="header"]
+|===
+| Método | Ventajas (Pros) | Inconvenientes (Contras)
+
+| **Tableta gráfica** (ej. Wacom Intuos S + GIMP/Krita)
+|
+Forma más adecuada y ética de desarrollo.
+Libertad creativa total y diseño totalmente maleable.
+Aprendizaje multidisciplinar basado en referencias reales.
+|
+Curva de aprendizaje importante.
+Proceso mucho más lento.
+Al principio el resultado puede no salir exactamente como imaginas.
+
+| **Inteligencia Artificial** (ej. Gemini)
+|
+Ultrarrápido si estás en un apuro o prototipando.
+No requiere saber dibujar previamente.
+|
+Menor control y menor valor ético/artístico.
+Dependes de la IA para hacer modificaciones precisas.
+Requiere saber redactar buenos *prompts* y elegir la herramienta adecuada.
+|===
+
+=== Flujo de trabajo con Tableta Gráfica
+
+Si optas por el método tradicional digital (usando software libre como **GIMP** o **Krita** junto a una tableta gráfica), sigue estas cuatro fases:
+
+1. **Sketching (Bocetado):** Encaje rápido de proporciones, poses y silueta en sucio.
+2. **Inking (Entintado):** Limpieza de líneas definitivas sobre el boceto.
+3. **Painting (Coloreado):** Aplicación de colores base, luces y sombras para definir materiales.
+4. **Model Sheet:** Dibujo técnico final del personaje en **pose T** mostrando las vistas **frontal, perfil y trasera** alineadas con líneas guía para llevarlas a Blender.
+
+Puedes consultar mi portfolio de Diseño Gráfico de 2o GTDM link:docs/portfolio_diseno_grafico.pdf[dandole click aqui^].
+
+=== Flujo de trabajo con IA y Resultados
+
+Si necesitas generar una referencia rápida con IA (por ejemplo, usando Gemini), utiliza una estructura de *prompt* que especifique el personaje, el estilo, las vistas ortográficas necesarias y la pose de modelado:
+
+[TIP]
+--
+**Plantilla de prompt base:** +
+`"Genérame un model-sheet de un personaje [descripción] con las vistas planta, alzado y perfil en pose T."`
+
+**Ejemplo aplicado:** +
+`"Genérame a un personaje simio, femenino, época prehistórica, al estilo humor junto a un compañero suyo que será un pájaro formado por frutas. Hazme el model sheet (frontal, perfil y trasero), y asegúrate de que el personaje salga en pose T para Blender."`
+--
